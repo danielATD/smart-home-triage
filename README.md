@@ -1,5 +1,7 @@
 # smart-home-triage
 
+[![CI](https://github.com/danielATD/smart-home-triage/actions/workflows/ci.yml/badge.svg)](https://github.com/danielATD/smart-home-triage/actions/workflows/ci.yml)
+
 A small tool for remote support of smart homes. The agent walks a decision tree with the customer on the
 call, and at the end the tool writes two things: a ticket for the field technician with the full diagnostic
 story, and a short message for the customer in plain English. Personal data is masked before anything is
