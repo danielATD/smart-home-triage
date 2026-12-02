@@ -1,0 +1,90 @@
+{
+  "system": "video",
+  "title": "Video and TV (HDMI, CEC, sources)",
+  "start": "picture",
+  "nodes": {
+    "picture": {
+      "ask": "Is there any picture on the TV (even a menu or 'no signal')?",
+      "options": {
+        "yes": "nosignal",
+        "no": "tv_power"
+      }
+    },
+    "tv_power": {
+      "outcome": {
+        "finding": "TV does not turn on or shows nothing.",
+        "severity": "medium",
+        "resolved_remotely": false,
+        "plan_b": "Turn the TV on with its own button. Check the power strip.",
+        "field_action": "Check TV power, the TV's power supply, and whether the control system has the right power command.",
+        "customer_message": "The TV itself is not turning on. Please try its own power button. If nothing happens, a technician will check it.",
+        "tools": []
+      }
+    },
+    "nosignal": {
+      "ask": "Does the TV say 'no signal' on the input it should be using?",
+      "options": {
+        "yes": "input",
+        "no": "remote"
+      }
+    },
+    "input": {
+      "ask": "Does the picture come back after changing the TV input away and back again?",
+      "options": {
+        "yes": "cec",
+        "no": "hdmi"
+      }
+    },
+    "cec": {
+      "outcome": {
+        "finding": "TV was on the wrong input. CEC or the control system did not switch it.",
+        "severity": "low",
+        "resolved_remotely": true,
+        "plan_b": "Teach the customer how to change the input with the TV remote.",
+        "field_action": "Check HDMI-CEC settings on the TV and the source, or the input command in the control system macro.",
+        "customer_message": "The TV was showing the wrong input. Switching it fixed the picture. A technician can make the remote do that on its own again.",
+        "tools": []
+      }
+    },
+    "hdmi": {
+      "ask": "After turning off the TV and the source box for one minute and turning them back on, is the picture back?",
+      "options": {
+        "yes": "handshake",
+        "no": "hdmi_path"
+      }
+    },
+    "handshake": {
+      "outcome": {
+        "finding": "HDMI handshake failure (HDCP or EDID) cleared by a power cycle.",
+        "severity": "low",
+        "resolved_remotely": true,
+        "plan_b": "Power off the TV first, then the source, wait one minute, power on the source first, then the TV.",
+        "field_action": "If it repeats, check the HDMI cable and any matrix or extender in the path, and lock the EDID on the matrix.",
+        "customer_message": "The TV and the box had stopped recognizing each other. Turning both off and back on in order fixed it. If it happens often, a technician can check the cable.",
+        "tools": []
+      }
+    },
+    "hdmi_path": {
+      "outcome": {
+        "finding": "No signal after a full power cycle. Bad HDMI cable, extender or matrix output.",
+        "severity": "medium",
+        "resolved_remotely": false,
+        "plan_b": "Connect the source straight to the TV with a short cable, if the customer can reach it.",
+        "field_action": "Test the HDMI run end to end, check extender lights, test the matrix output with a known good display.",
+        "customer_message": "The picture is not getting from the box to the TV. A technician will test the cable and the equipment in between. If you can, connect the box straight to the TV for now.",
+        "tools": []
+      }
+    },
+    "remote": {
+      "outcome": {
+        "finding": "Picture is fine but the remote or app does not control the TV or source.",
+        "severity": "low",
+        "resolved_remotely": true,
+        "plan_b": "Use the TV's own remote. Replace the batteries of the system remote.",
+        "field_action": "Check IR emitters or the network control of the TV, and the driver in the control system.",
+        "customer_message": "Your picture is fine; the problem is the remote. Please try new batteries. If it still does not respond, a technician will check it.",
+        "tools": []
+      }
+    }
+  }
+}

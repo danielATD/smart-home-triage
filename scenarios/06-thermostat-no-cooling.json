@@ -1,0 +1,19 @@
+{
+  "id": "SHT-06",
+  "system": "climate",
+  "answers": [
+    "no",
+    "yes"
+  ],
+  "customer": {
+    "name": "Diego Alvarez",
+    "address": "310 Palm Avenue",
+    "email": "diego.alvarez@example.com",
+    "phone": "+1 561 555 0150"
+  },
+  "account_id": "ACC-61230",
+  "reported": "Upstairs is 84F, thermostat says cooling but the air is warm.",
+  "notes": [
+    "Thermostat screen on, set to 72, shows Cooling. App changes reach it."
+  ]
+}

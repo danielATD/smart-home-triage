@@ -1,0 +1,16 @@
+[project]
+name = "smart-home-triage"
+version = "0.1.0"
+description = "Guided remote troubleshooting for smart homes: decision trees, field tickets with the diagnostic story, plain-English customer messages and privacy masking."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Daniel Tejera" }]
+
+[project.scripts]
+triage = "triage.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["triage*"]
+
+[tool.setuptools.package-data]
+triage = ["trees/*.json"]

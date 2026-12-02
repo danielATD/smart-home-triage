@@ -1,0 +1,20 @@
+{
+  "id": "SHT-04",
+  "system": "cameras",
+  "answers": [
+    "some",
+    "yes"
+  ],
+  "customer": {
+    "name": "Mark Lee",
+    "address": "5 Ocean Drive",
+    "email": "mlee@example.com",
+    "phone": "+1 954 555 0177"
+  },
+  "account_id": "ACC-55190",
+  "reported": "Four outdoor cameras show offline in the app since last night. Gate code is 4471 if the tech comes.",
+  "notes": [
+    "All four on the garage switch per site record. Indoor cameras fine.",
+    "Recorder at 10.0.20.5 reachable, channels 5 to 8 no video."
+  ]
+}

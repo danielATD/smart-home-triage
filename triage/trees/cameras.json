@@ -1,0 +1,79 @@
+{
+  "system": "cameras",
+  "title": "Cameras and recorder (NVR)",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "ask": "Are all cameras missing, or only some?",
+      "options": {
+        "all": "nvr_power",
+        "some": "poe"
+      }
+    },
+    "nvr_power": {
+      "ask": "Is the recorder on and showing the cameras on its own screen?",
+      "options": {
+        "yes": "remote_access",
+        "no": "nvr_down"
+      },
+      "how_to_check": "If the recorder has a monitor in the rack, ask the customer to look at it."
+    },
+    "remote_access": {
+      "outcome": {
+        "finding": "Cameras record locally; remote viewing fails. Internet or the remote access service is down.",
+        "severity": "medium",
+        "resolved_remotely": true,
+        "plan_b": "Watch the cameras at home on the local network while the remote view is out.",
+        "field_action": "Check the recorder's cloud or relay connection and its time settings; a wrong clock can break remote login.",
+        "customer_message": "Your cameras are still recording. Viewing them away from home is not working right now. We are fixing that part, and you can still watch them at home.",
+        "tools": []
+      }
+    },
+    "nvr_down": {
+      "outcome": {
+        "finding": "Recorder is off or frozen. Recording may be stopped.",
+        "severity": "high",
+        "resolved_remotely": false,
+        "plan_b": "Restart the recorder once. Tell the customer that recordings stop while it is off.",
+        "field_action": "Check the recorder's disks and power supply, read the event log, confirm recording resumes on every channel.",
+        "customer_message": "The camera recorder has stopped, so it is not saving video right now. A technician will come soon to check it.",
+        "tools": []
+      }
+    },
+    "poe": {
+      "ask": "Are the missing cameras all connected to the same switch?",
+      "options": {
+        "yes": "switch_power",
+        "no": "camera"
+      }
+    },
+    "switch_power": {
+      "outcome": {
+        "finding": "Switch or its PoE budget failed. Cameras on it have no power.",
+        "severity": "high",
+        "resolved_remotely": false,
+        "plan_b": "Restart the switch if the customer can safely reach it.",
+        "field_action": "Check the switch power supply and PoE budget; move the most important cameras to another switch.",
+        "customer_message": "Several cameras lost power at the same point. A technician will check that equipment.",
+        "tools": [
+          "PoE tester",
+          "spare switch"
+        ]
+      }
+    },
+    "camera": {
+      "outcome": {
+        "finding": "Single camera offline. Cable, connector or camera failure.",
+        "severity": "medium",
+        "resolved_remotely": false,
+        "plan_b": "Note which areas are not covered and tell the customer.",
+        "field_action": "Test the cable run, re-terminate if needed, swap the camera.",
+        "customer_message": "One camera is offline. A technician will check its cable and the camera itself.",
+        "tools": [
+          "spare camera",
+          "cable tester"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "system": "access",
+  "title": "Access control and smart locks",
+  "start": "who",
+  "nodes": {
+    "who": {
+      "ask": "Is the customer locked out right now?",
+      "options": {
+        "yes": "lockout",
+        "no": "lock_app"
+      }
+    },
+    "lockout": {
+      "ask": "Does the keypad or reader light up when touched?",
+      "options": {
+        "yes": "code",
+        "no": "lock_power"
+      }
+    },
+    "lock_power": {
+      "outcome": {
+        "finding": "Lock has no power. Dead batteries or power supply failure.",
+        "severity": "high",
+        "resolved_remotely": false,
+        "plan_b": "Use the physical key or another door. Many locks take a 9V battery at the outside contacts.",
+        "field_action": "Replace batteries or check the power supply and door strike wiring.",
+        "customer_message": "Your lock has run out of power. Please use your key or another door. A technician can come today if you can't get in.",
+        "tools": [
+          "batteries",
+          "multimeter"
+        ]
+      }
+    },
+    "code": {
+      "outcome": {
+        "finding": "Lock is powered but rejects the code or card. Code expired, removed or schedule restricted.",
+        "severity": "medium",
+        "resolved_remotely": true,
+        "plan_b": "Unlock remotely from the app after confirming identity, then check the user's code schedule.",
+        "field_action": "None if the code fix works. Otherwise check the reader and the controller logs.",
+        "customer_message": "Your code was not allowed at this time. We opened the door for you and fixed the schedule. Please try your code again next time.",
+        "tools": []
+      }
+    },
+    "lock_app": {
+      "ask": "Does the app show the lock as offline?",
+      "options": {
+        "yes": "hub",
+        "no": "log"
+      }
+    },
+    "hub": {
+      "outcome": {
+        "finding": "Lock lost its link to the hub. Hub offline or lock too far from it.",
+        "severity": "low",
+        "resolved_remotely": false,
+        "plan_b": "The lock still works with codes and keys at the door.",
+        "field_action": "Check the hub, re-pair the lock, add a repeater if the signal is weak.",
+        "customer_message": "Your lock works at the door, but the app can't reach it. A technician will reconnect it.",
+        "tools": []
+      }
+    },
+    "log": {
+      "outcome": {
+        "finding": "Lock works; the customer has a question about who opened the door. Privacy-sensitive.",
+        "severity": "low",
+        "resolved_remotely": true,
+        "plan_b": "Walk the account owner through the access history in the app.",
+        "field_action": "None.",
+        "customer_message": "We showed you where to see who opened the door and when. Only the account owner can see that history.",
+        "tools": []
+      }
+    }
+  }
+}

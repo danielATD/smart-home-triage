@@ -1,0 +1,57 @@
+{
+  "system": "climate",
+  "title": "Thermostats and climate",
+  "start": "control",
+  "nodes": {
+    "control": {
+      "ask": "Does changing the temperature on the thermostat itself work?",
+      "options": {
+        "yes": "app",
+        "no": "display"
+      }
+    },
+    "app": {
+      "outcome": {
+        "finding": "Thermostat works locally; app or schedule changes do not reach it.",
+        "severity": "low",
+        "resolved_remotely": true,
+        "plan_b": "Use the thermostat directly. Check that the schedule was not changed by another user.",
+        "field_action": "Re-pair the thermostat to the controller if it stays offline.",
+        "customer_message": "Your thermostat works when you use it on the wall. The app had lost touch with it, and we reconnected it.",
+        "tools": []
+      }
+    },
+    "display": {
+      "ask": "Is the thermostat screen on?",
+      "options": {
+        "yes": "equipment",
+        "no": "no_power"
+      }
+    },
+    "no_power": {
+      "outcome": {
+        "finding": "Thermostat has no power. Common wire issue, tripped breaker or float switch on the AC unit.",
+        "severity": "high",
+        "resolved_remotely": false,
+        "plan_b": "Check the breaker for the air conditioning. Do not open the unit.",
+        "field_action": "Check the low-voltage power wire, the transformer and the condensate float switch.",
+        "customer_message": "Your thermostat has no power. Please check the breaker for the air conditioning. A technician will check the wiring and the unit.",
+        "tools": [
+          "multimeter",
+          "spare thermostat"
+        ]
+      }
+    },
+    "equipment": {
+      "outcome": {
+        "finding": "Thermostat calls for cooling or heat but the equipment does not respond. HVAC fault.",
+        "severity": "high",
+        "resolved_remotely": false,
+        "plan_b": "Use fans and keep doors closed. The control system is not the cause.",
+        "field_action": "Confirm the thermostat output with a meter; if the call is present, refer to the HVAC contractor.",
+        "customer_message": "Your thermostat is asking for cool air, but the air conditioning unit is not responding. We will send someone to check the unit itself.",
+        "tools": []
+      }
+    }
+  }
+}

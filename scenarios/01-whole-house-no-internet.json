@@ -1,0 +1,22 @@
+{
+  "id": "SHT-01",
+  "system": "network",
+  "answers": [
+    "all",
+    "yes",
+    "no"
+  ],
+  "customer": {
+    "name": "Laura Mendez",
+    "address": "14 Harbor View Lane",
+    "email": "laura.mendez@example.com",
+    "phone": "+1 305 555 0142"
+  },
+  "account_id": "ACC-77812",
+  "reported": "Laura Mendez called from +1 305 555 0142: nothing in the house has internet since this morning, the TV apps and the doorbell are down.",
+  "notes": [
+    "Modem lights normal per photo, router restarted at 10:12, still no traffic after 3 min.",
+    "Customer read the Wi-Fi password: Palm2024! over the phone, not needed, not stored.",
+    "Router WAN shows no address. Modem public address 203.0.113.45."
+  ]
+}

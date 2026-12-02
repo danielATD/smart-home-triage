@@ -1,0 +1,20 @@
+{
+  "id": "SHT-05",
+  "system": "access",
+  "answers": [
+    "yes",
+    "yes"
+  ],
+  "customer": {
+    "name": "Priya Shah",
+    "address": "27 Willow Road",
+    "email": "priya.shah@example.com",
+    "phone": "+1 415 555 0123"
+  },
+  "account_id": "ACC-88004",
+  "reported": "Housekeeper locked out at the side door at 7:40 am, keypad lights up but code rejected.",
+  "notes": [
+    "Identity confirmed with the account owner by callback. Door code: 9182 belongs to the housekeeper, schedule started at 8:00.",
+    "Unlocked remotely at 7:46, schedule changed to start 7:00 with owner's approval."
+  ]
+}

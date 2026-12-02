@@ -1,0 +1,142 @@
+{
+  "system": "network",
+  "title": "Network and Wi-Fi",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "ask": "Is every device in the house offline, or only some?",
+      "options": {
+        "all": "modem",
+        "some": "where"
+      },
+      "how_to_check": "Ask them to open a website on a phone with Wi-Fi on, then with Wi-Fi off."
+    },
+    "modem": {
+      "ask": "Are the lights on the internet provider's modem normal (no red or blinking internet light)?",
+      "options": {
+        "yes": "router",
+        "no": "isp_down"
+      },
+      "how_to_check": "Ask for a photo of the modem front panel."
+    },
+    "isp_down": {
+      "outcome": {
+        "finding": "Internet service is down at the modem. The house network is not the cause.",
+        "severity": "high",
+        "resolved_remotely": false,
+        "plan_b": "Customer uses the phone as a hotspot for the main TV or computer. Smart-home control still works on the local network.",
+        "field_action": "Only if the provider confirms the line is fine: check the cable from the modem to the router and the router WAN port.",
+        "customer_message": "Your internet provider's box is not getting a signal, so the house can't reach the internet. Please call them and mention the red light. Your lights and local controls keep working in the meantime.",
+        "tools": [
+          "spare patch cables"
+        ]
+      }
+    },
+    "router": {
+      "ask": "After restarting the main router and waiting three minutes, is the internet back?",
+      "options": {
+        "yes": "fixed_restart",
+        "no": "router_fault"
+      },
+      "how_to_check": "Unplug the router for 30 seconds. Do not restart the modem and router at the same time."
+    },
+    "fixed_restart": {
+      "outcome": {
+        "finding": "Router was stuck; a restart cleared it.",
+        "severity": "low",
+        "resolved_remotely": true,
+        "plan_b": "None needed.",
+        "field_action": "If it happens again within a week, schedule a visit to check router logs, temperature and firmware.",
+        "customer_message": "Your main router had frozen. We restarted it and everything is back. If it happens again this week, tell us and we will look closer.",
+        "tools": []
+      }
+    },
+    "router_fault": {
+      "outcome": {
+        "finding": "Modem has service but the router does not pass traffic. Likely router failure or a bad WAN cable.",
+        "severity": "high",
+        "resolved_remotely": false,
+        "plan_b": "Connect the main computer straight to the modem with a cable so the customer can work today.",
+        "field_action": "Test the WAN cable, check the router's WAN status and logs, replace the router if it does not get an address from the modem. Back up the router config first.",
+        "customer_message": "The internet reaches your house, but the main router is not passing it on. A technician will check the router. For now you can plug your computer straight into the provider's box.",
+        "tools": [
+          "spare router (pre-configured)",
+          "cable tester",
+          "laptop with ethernet"
+        ]
+      }
+    },
+    "where": {
+      "ask": "Are the devices that fail all in the same area of the house?",
+      "options": {
+        "yes": "ap",
+        "no": "dhcp"
+      },
+      "how_to_check": "Ask which rooms. Compare with the access point map in the site record."
+    },
+    "ap": {
+      "ask": "Is the access point in that area showing its normal light?",
+      "options": {
+        "yes": "roam",
+        "no": "ap_down"
+      },
+      "how_to_check": "Most access points show a steady white or blue light when they are fine."
+    },
+    "ap_down": {
+      "outcome": {
+        "finding": "The access point for that area is off or not connected. Possible PoE port, cable or unit failure.",
+        "severity": "medium",
+        "resolved_remotely": false,
+        "plan_b": "Move the most important device closer to a working area, or plug it in with a cable if a wall jack exists.",
+        "field_action": "Check the PoE switch port for that access point (power and link), re-terminate or test the cable, swap the access point if the port is fine.",
+        "customer_message": "The Wi-Fi unit that covers that part of the house has stopped working. A technician will replace or reconnect it. Devices near other rooms keep working.",
+        "tools": [
+          "spare access point",
+          "PoE tester",
+          "crimper and connectors"
+        ]
+      }
+    },
+    "roam": {
+      "outcome": {
+        "finding": "Access point is up but devices in the area keep weak signal or stick to a far access point.",
+        "severity": "low",
+        "resolved_remotely": true,
+        "plan_b": "Ask the customer to turn Wi-Fi off and on on the affected device so it connects to the nearest access point.",
+        "field_action": "If it repeats, run a site survey and adjust transmit power and channel plan for that zone.",
+        "customer_message": "Your device was holding on to a Wi-Fi unit far away. Turning Wi-Fi off and on fixed it. If it keeps happening, we can tune the Wi-Fi in that room.",
+        "tools": []
+      }
+    },
+    "dhcp": {
+      "ask": "Does an affected device show an address that starts with 169.254?",
+      "options": {
+        "yes": "dhcp_fail",
+        "no": "dns"
+      },
+      "how_to_check": "Run the netcheck command on a laptop, or read the address in the device's network settings."
+    },
+    "dhcp_fail": {
+      "outcome": {
+        "finding": "Devices are not getting an address from DHCP. The address pool may be full or the DHCP server is down.",
+        "severity": "medium",
+        "resolved_remotely": false,
+        "plan_b": "Restart the router. If addresses come back, the pool was exhausted by old leases.",
+        "field_action": "Check the DHCP pool size and lease time against the device count; reserve addresses for controllers, processors and cameras.",
+        "customer_message": "Some devices could not join the network because the router ran out of addresses to hand out. We restarted it and a technician will make room for all your devices.",
+        "tools": []
+      }
+    },
+    "dns": {
+      "outcome": {
+        "finding": "Devices have addresses but names do not resolve or resolve slowly.",
+        "severity": "medium",
+        "resolved_remotely": true,
+        "plan_b": "Set the router to a public resolver temporarily and confirm websites load.",
+        "field_action": "Review the router's resolver settings and any content filter; confirm the change with the netcheck DNS timings.",
+        "customer_message": "Your devices were connected, but the step that turns website names into places to go was failing. We changed a setting and pages load again.",
+        "tools": []
+      }
+    }
+  }
+}

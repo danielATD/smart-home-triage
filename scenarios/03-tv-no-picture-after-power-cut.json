@@ -1,0 +1,21 @@
+{
+  "id": "SHT-03",
+  "system": "video",
+  "answers": [
+    "yes",
+    "yes",
+    "no",
+    "yes"
+  ],
+  "customer": {
+    "name": "Ana Ruiz",
+    "address": "402 Bay Street Apt 9",
+    "email": "ana@example.net",
+    "phone": "+1 786 555 0110"
+  },
+  "account_id": "ACC-30021",
+  "reported": "After a power cut the family room TV says no signal on HDMI 2.",
+  "notes": [
+    "Input switch did not help. Power cycle in order (source first, then TV) restored picture."
+  ]
+}

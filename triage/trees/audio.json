@@ -1,0 +1,113 @@
+{
+  "system": "audio",
+  "title": "Multiroom audio",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "ask": "Is the problem in one room or in every room?",
+      "options": {
+        "one": "room_power",
+        "all": "app_sees"
+      }
+    },
+    "app_sees": {
+      "ask": "Does the music app still list the speakers?",
+      "options": {
+        "yes": "source",
+        "no": "discovery"
+      }
+    },
+    "discovery": {
+      "outcome": {
+        "finding": "Speakers are on but the app cannot find them. Usually the phone and speakers are on different networks, or multicast discovery is blocked.",
+        "severity": "medium",
+        "resolved_remotely": true,
+        "plan_b": "Make sure the phone is on the main Wi-Fi, not the guest network. Restart the app.",
+        "field_action": "Check that the speakers and the phone share a network, that mDNS or IGMP settings on the switch and access points allow discovery, and that a recent router change did not split the network.",
+        "customer_message": "Your phone was on a different Wi-Fi than the speakers, so they couldn't see each other. Use the main Wi-Fi and they show up again.",
+        "tools": [
+          "laptop with netcheck"
+        ]
+      }
+    },
+    "source": {
+      "ask": "Does a different music source (another app or the radio) play fine?",
+      "options": {
+        "yes": "service_issue",
+        "no": "amp"
+      }
+    },
+    "service_issue": {
+      "outcome": {
+        "finding": "Only one streaming service fails. Account or service side.",
+        "severity": "low",
+        "resolved_remotely": true,
+        "plan_b": "Play from another service or from the phone directly.",
+        "field_action": "None, unless the account link in the controller needs to be redone on site.",
+        "customer_message": "The speakers are fine. The problem is with one music service, so please sign out and back in to it in the app. Other music sources work.",
+        "tools": []
+      }
+    },
+    "amp": {
+      "outcome": {
+        "finding": "No source plays in any room. Shared amplifier or audio matrix may be off, in protect mode or overheated.",
+        "severity": "high",
+        "resolved_remotely": false,
+        "plan_b": "Ask the customer to check that the equipment rack has power and that its fan is running. Turn the amplifier off for one minute.",
+        "field_action": "Inspect the amplifier for protect mode, check ventilation in the rack, measure speaker lines for a short.",
+        "customer_message": "The central unit that powers your speakers seems to have shut itself off. A technician will check it and the cooling in the cabinet.",
+        "tools": [
+          "multimeter",
+          "spare amplifier if available"
+        ]
+      }
+    },
+    "room_power": {
+      "ask": "In that room, does the speaker or its amplifier have a power light?",
+      "options": {
+        "yes": "grouped",
+        "no": "room_dead"
+      }
+    },
+    "room_dead": {
+      "outcome": {
+        "finding": "Speaker or room amplifier has no power.",
+        "severity": "medium",
+        "resolved_remotely": false,
+        "plan_b": "Check the outlet and power strip for that room.",
+        "field_action": "Check power at the outlet, the power supply, and the amplifier channel for that zone.",
+        "customer_message": "The speaker in that room is not getting power. Please check the outlet and power strip. If it still has no light, a technician will come.",
+        "tools": []
+      }
+    },
+    "grouped": {
+      "ask": "Was that room grouped with another room when it stopped?",
+      "options": {
+        "yes": "regroup",
+        "no": "room_network"
+      }
+    },
+    "regroup": {
+      "outcome": {
+        "finding": "Group playback lost sync for one member.",
+        "severity": "low",
+        "resolved_remotely": true,
+        "plan_b": "Remove the room from the group and add it again in the app.",
+        "field_action": "None.",
+        "customer_message": "That room had dropped out of the group. We took it out and put it back, and it plays along with the others now.",
+        "tools": []
+      }
+    },
+    "room_network": {
+      "outcome": {
+        "finding": "Room speaker is powered but drops off the network. Weak Wi-Fi or a bad cable at that spot.",
+        "severity": "medium",
+        "resolved_remotely": false,
+        "plan_b": "Restart the speaker. If it has a network jack, use it.",
+        "field_action": "Check signal strength at the speaker, test the wall jack, consider a wired connection for that zone.",
+        "customer_message": "The speaker in that room loses its connection. A technician will check the signal there and may connect it with a cable.",
+        "tools": []
+      }
+    }
+  }
+}

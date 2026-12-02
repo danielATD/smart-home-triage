@@ -1,0 +1,75 @@
+{
+  "system": "lighting",
+  "title": "Lighting control",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "ask": "Do the lights fail from the wall keypads too, or only from the app?",
+      "options": {
+        "keypads": "one_circuit",
+        "app": "bridge"
+      }
+    },
+    "bridge": {
+      "ask": "Is the lighting bridge or processor showing its normal light?",
+      "options": {
+        "yes": "app_reconnect",
+        "no": "bridge_down"
+      }
+    },
+    "app_reconnect": {
+      "outcome": {
+        "finding": "Lighting works locally, app lost its connection to the bridge.",
+        "severity": "low",
+        "resolved_remotely": true,
+        "plan_b": "Use the wall keypads. Close and reopen the app; confirm the phone is on the home Wi-Fi.",
+        "field_action": "If it repeats, give the bridge a fixed address and check its network cable.",
+        "customer_message": "Your lights work from the wall. The app had lost touch with the lighting system, and reopening it fixed that.",
+        "tools": []
+      }
+    },
+    "bridge_down": {
+      "outcome": {
+        "finding": "Lighting bridge is off or offline.",
+        "severity": "medium",
+        "resolved_remotely": false,
+        "plan_b": "Keypads still control their own loads; scenes and schedules may not run.",
+        "field_action": "Check bridge power and network, restore it from the last saved project if it reset.",
+        "customer_message": "The box that connects your lights to the app is offline. Your wall buttons still work. A technician will bring it back.",
+        "tools": []
+      }
+    },
+    "one_circuit": {
+      "ask": "Is it only one light or group of lights?",
+      "options": {
+        "yes": "load",
+        "no": "panel"
+      }
+    },
+    "load": {
+      "outcome": {
+        "finding": "One dimmer or its load failed. Could be the bulb, the dimmer or a tripped breaker.",
+        "severity": "medium",
+        "resolved_remotely": false,
+        "plan_b": "Try a new bulb in that fixture. Check if the dimmer has a light.",
+        "field_action": "Check the dimmer for an error code, check the breaker, confirm the bulb is compatible with the dimmer.",
+        "customer_message": "Only one set of lights is out. Please try a new bulb. If it stays off, a technician will check the switch.",
+        "tools": [
+          "replacement dimmer",
+          "non-contact voltage tester"
+        ]
+      }
+    },
+    "panel": {
+      "outcome": {
+        "finding": "Many circuits fail from keypads. Possible panel or power problem.",
+        "severity": "high",
+        "resolved_remotely": false,
+        "plan_b": "Ask the customer to check the main breaker panel for a tripped breaker, without opening any covers.",
+        "field_action": "Check the lighting panel power supply and processor, and the breakers that feed it.",
+        "customer_message": "Many lights are not responding, so this needs a technician soon. Please check your breaker box for a switch that is off, but do not open any covers.",
+        "tools": []
+      }
+    }
+  }
+}
